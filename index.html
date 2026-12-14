@@ -16,14 +16,12 @@
             overflow-x: hidden;
         }
 
-        /* PANTALLA DE INICIO */
         #inicio {
             height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            position: relative;
         }
 
         #inicio .corazon {
@@ -56,12 +54,9 @@
             box-shadow: 0 6px 20px rgba(139, 90, 60, 0.3);
         }
 
-        /* CONTENIDO PRINCIPAL */
         #contenido {
             display: none;
             padding: 20px 0;
-            max-width: 100%;
-            margin: 0 auto;
         }
 
         .titulo-hola {
@@ -72,19 +67,17 @@
             margin: 20px 0 30px;
         }
 
-        /* CARRETE DE FOTOS */
         .carrete-container {
             width: 100%;
             overflow: hidden;
             margin-bottom: 40px;
-            position: relative;
         }
 
         .carrete {
             display: flex;
             gap: 20px;
             padding: 20px;
-            animation: scroll 30s linear infinite;
+            animation: scroll 40s linear infinite;
         }
 
         @keyframes scroll {
@@ -95,19 +88,14 @@
         .foto-polaroid {
             flex-shrink: 0;
             background: white;
-            padding: 15px 15px 25px 15px;
+            padding: 12px 12px 20px 12px;
             box-shadow: 0 5px 20px rgba(90, 62, 43, 0.2);
             border-radius: 5px;
             transform: rotate(-2deg);
-            transition: transform 0.3s ease;
         }
 
         .foto-polaroid:nth-child(even) {
             transform: rotate(2deg);
-        }
-
-        .foto-polaroid:hover {
-            transform: rotate(0deg) scale(1.05);
         }
 
         .foto-polaroid img {
@@ -116,9 +104,14 @@
             object-fit: cover;
             border-radius: 3px;
             display: block;
+            background: #f0e6d8;
         }
 
-        /* CARTA - TEXTO MÁS PEQUEÑO */
+        .foto-polaroid img:not([src]),
+        .foto-polaroid img[src=""] {
+            visibility: hidden;
+        }
+
         .carta {
             background: white;
             padding: 30px 20px;
@@ -151,7 +144,6 @@
             margin: 30px 0;
         }
 
-        /* CONTROL DE MÚSICA */
         .control-musica {
             position: fixed;
             bottom: 15px;
@@ -167,15 +159,12 @@
             display: none;
         }
 
-        /* RESPONSIVE PARA CELULAR */
         @media (max-width: 768px) {
             .titulo-hola { font-size: 2.2rem; }
             .carta { 
                 padding: 20px 15px; 
                 font-size: 0.85rem;
-                line-height: 1.5;
             }
-            .carta p { margin-bottom: 12px; }
             .btn-abrir { 
                 font-size: 1.3rem; 
                 padding: 15px 30px; 
@@ -193,122 +182,74 @@
 </head>
 <body>
 
-    <!-- PANTALLA INICIAL -->
     <div id="inicio">
         <div class="corazon">♥</div>
-        <button class="btn-abrir" onclick="abrirCarta()">Hola gorda, este es mi corazón, abre aquí ♥</button>
+        <button class="btn-abrir" onclick="abrirCarta()">Tu que eres curiosa, abre aquí ♥</button>
     </div>
 
-    <!-- CONTENIDO -->
     <div id="contenido">
         <h1 class="titulo-hola">Hola gorda</h1>
 
-        <!-- CARRETE DE FOTOS -->
         <div class="carrete-container">
             <div class="carrete" id="carrete"></div>
         </div>
 
-        <!-- CARTA -->
         <div class="carta">
             <p>Hola amor, te regalo 50 recuerdos de nuestra vida.</p>
             
             <p>Hoy me siento aquí, con el corazón en la mano y sin ningún tipo de armadura, porque necesito decirte todo lo que a veces la distancia, el orgullo o el cansancio no me dejan expresar con claridad.</p>
-
-			<p>Sé que estamos atravesando un momento difícil, marcado por conflictos y diferencias que nos han ido separando poco a poco, y duele aceptar que llegamos a un punto donde las cosas se sintieron pesadas y complicadas entre los dos.</p>
-
-			<p>No vengo a negarte que hubo errores, ni a pedirte que borres de un plumazo lo que ha costado llegar hasta acá; sé que los desacuerdos dejan huellas y que el desgaste emocional cansa, confunde y a veces hace que uno se sienta lejos incluso cuando quiere estar cerca.</p>
-
-			<p>Pero también quiero mirarte con toda la verdad de lo que siento hoy: me duele profundamente ver cómo nos fuimos distanciando cuando lo que más anhelo en la vida es volver a encontrarnos desde un lugar sano, tranquilo y lleno de paz.</p>
-
-			<p>Tú eres la mujer con la que soñé, con la que compartí una vida desde mis 19 años, ya voy a cumplir 33 y como me encantaría que sigas allí, celebrando a mi lado como la mujer que siempre soñé, y con la que formé una familia que es lo más sagrado que tengo en este mundo.</p>
-
-			<p>Cuando pienso en nosotros cuatro, en mi, en ti, en Juliette y en Amaia, siento que tengo en mis manos mis tres tesoros más grandes junto a mi, tres razones inmensas que le dan sentido a mis días y que me recuerdan lo valioso que es lo que hemos construido.</p>
-
-			<p>Hemos atravesado mucho no? Emigrar, crecer, luchar, llorar, ver crecer a Juliette, con todas sus etapas y su forma maravillosa de ser, y mirar a Amaia, tan pequeña y tan llena de vida, me parte el alma cuando pienso en lo que significa estar separados o en cómo las dinámicas familiares se ven afectadas cuando hay distancia entre nosotros.</p>
-
-			<p>No quiero que nuestras hijas crezcan viendo un hogar dividido ni un amor que se quedó a medias, sino que puedan sentir, con el tiempo y con hechos, que sus padres supieron luchar, sanar y volver a caminar unidos bajo la bendición de Jesucristo.</p>
-
-			<p>A veces me pongo a pensar en todo lo bueno que hemos vivido, en las risas compartidas, en los momentos sencillos de todos los días y en la complicidad que tuvimos, y me pesa saber que dejamos que el ruido de las diferencias tapara lo que realmente importa, nuestra familia.</p>
-
-			<p>Reconozco que a mí también me ha tocado aprender muchas cosas, que he tenido fallas, impaciencias o formas de actuar que no estuvieron a la altura de lo que merecemos como familia o de lo que necesitaba nuestra relación.</p>
-
-			<p>No te escribo para justificarme ni para poner excusas baratas, sino para asumir mi parte con humildad, porque quiero ser un hombre mejor, una pareja más consciente y un apoyo real para ti y para nuestras hijas.</p>
-
-			<p>Quiero aprender a escucharte sin ponerme a la defensiva, quiero que oigas mis angustias, problemas o ansiedades desde el respeto, quiero oirte y entender lo que sientes sin minimizarlo, quiero ser tu mejor amigo y tu mi confidente, hablar contigo desde el respeto, la ternura y la calma que mereces como mujer y como madre, yo se que me conoces, y conoces mi versión limpia y libre de mal.</p>
-
-			<p>También aprendí, que las palabras solas no bastan cuando la confianza o el ánimo están golpeados, y por eso no te pido que me creas a ciegas, sino que observes mi constancia, mi paciencia y mis ganas genuinas de ser un hombre correcto, la vida me ha dado golpes muy duros y este no deja de serlo.</p>
-
-			<p>Si hoy necesitas espacio, tiempo para respirar o procesar lo que sientes, lo respeto de corazón; no quiero invadirte, porque el amor verdadero también sabe esperar y cuidar el ritmo del otro.</p>
-
-			<p>Solo quería hacerte saber, sin rodeos y con toda la sinceridad de mi alma, que te sigo amando, que sigo admirando la madre que eres y que no he dejado de soñar con hacerme feliz, hacerte feliz y hacer feliz a nuestra familia.</p>
-
-			<p>Las tres son mi mayor bendición y mi prioridad más grande, y mientras haya un resquicio de amor, aquí voy a estar con las puertas abiertas, el corazón dispuesto y la firme voluntad de volver a construir lo nuestro.</p>
             
-            <div class="firma">Con amor, Kevin</div>
+            <p>Sé que estamos atravesando un momento difícil, marcado por conflictos y diferencias que nos han ido separando poco a poco, y duele aceptar que llegamos a un punto donde las cosas se sintieron pesadas y complicadas entre los dos.</p>
+            
+            <p>No vengo a negarte que hubo errores, ni a pedirte que borres de un plumazo lo que ha costado llegar hasta acá; sé que los desacuerdos dejan huellas y que el desgaste emocional cansa, confunde y a veces hace que uno se sienta lejos incluso cuando quiere estar cerca.</p>
+            
+            <p>Pero también quiero mirarte con toda la verdad de lo que siento hoy: me duele profundamente ver cómo nos fuimos distanciando cuando lo que más anhelo en la vida es volver a encontrarnos desde un lugar sano, tranquilo y lleno de paz.</p>
+            
+            <p>Tú eres la mujer con la que soñé, con la que compartí una vida desde mis 19 años, ya voy a cumplir 33 y como me encantaría que sigas allí, celebrando a mi lado como la mujer que siempre soñé, y con la que formé una familia que es lo más sagrado que tengo en este mundo.</p>
+            
+            <p>Cuando pienso en nosotros cuatro, en mí, en ti, en Juliette y en Amaia, siento que tengo en mis manos mis tres tesoros más grandes junto a mí, tres razones inmensas que le dan sentido a mis días y que me recuerdan lo valioso que es lo que hemos construido.</p>
+            
+            <p>Hoy te escribo desde un lugar de mucha honestidad, tristeza y sobre todo, de un profundo respeto por todo lo que hemos construido juntos durante estos trece años.</p>
+            
+            <p>No es fácil poner en palabras el final de algo que un día soñamos que duraría para siempre, mirar hacia atrás y recordar quiénes éramos cuando empezamos, la ilusión con la que armamos nuestra vida y cada momento que compartimos me hace valorar profundamente la historia que construimos. Trece años no se borran, ni quiero borrarlos, son parte de quien soy y siempre guardaré gratitud por los años buenos que vivimos.</p>
+            
+            <p>Sin embargo, sería mentirnos seguir pretendiendo que las cosas están bien y que el tiempo "aguanta todo". Estos últimos seis meses han sido increíblemente duros, la bacteria que no se elimina de mi estómago, la enfermedad que médicamente no tiene cura, un cansancio extremo por la pérdida de sangre, innumerables discusiones financieras, nuestras discusiones continuas, el desgaste diario y esa distancia silenciosa pero gigante que se instaló entre nosotros nos ha ido desconectando poquito a poco. Dejamos de ser cómplices, dejamos de ser buenos amigos, de reírnos, de jugar, de coquetear, de bailar, de ser confidentes, de querernos día a día, dejamos de buscarnos en todos los sentidos, de querer vernos, de dormir abrazados y hasta de respetarnos, la intimidad se apagó por completo, nunca más un abrazo muchísimo menos sexo, me volví un manoseador fastidioso según tu, una completa incoherencia. Nos convertimos en dos personas que comparten un techo, dos hijas, y par de responsabilidades juntas, pero que sentimentalmente cada vez están más lejos, personalmente creo que dejé de ser tu lugar seguro y tu hogar.</p>
+            
+            <p>Me duele aceptar que nos perdimos en el camino y que, a pesar de los intentos, el desgaste fue más fuerte que nosotros. No sé si forzar algo que hoy nos hace daño a ambos podría lastimarnos y empañar el recuerdo de lo bonito que algún día tuvimos, porque sí claro, hemos tenido muy lindos momentos antes que le diéramos apertura y decisión a tanta gente en nuestra familia (las niñas, tú y yo).</p>
+            
+            <p>Quiero que sepas que la mayor parte de lo vivido estos 6 meses no borra lo más valioso de nuestras vidas, nuestras dos hijas. Ellas son y seguirán siendo nuestro mayor logro y nuestra prioridad absoluta, si nuestras vidas como pareja deben tomar rumbos distintos es momento de hablarlo con mucho respeto, mi compromiso como padre y mi respeto hacia ti como la madre de mis hijas no cambiarán jamás.</p>
+            
+            <p>De mi parte, sigo deseando de corazón que encuentres la tranquilidad, la paz y la felicidad que te mereces y te encuentras buscando desde hace un buen rato, no necesito anteojos para ver la realidad que hoy me presentas. Claro que agradezco por cada lección, por los dos abrazos que me has regalado en 7 meses, y por los trece años de vida que me has brindado, unos dulces, otros menos dulces, pero dulces dentro de algún sentido.</p>
+            
+            <p>Como dice la canción, cuando traemos muchas piedras al camino el amor puede ponerse complicado, pero es lo único que nos hace sentir vivos, y hasta creo que es lo único que nos llevamos al morir, de mi parte me encantaría una esposa con quien compartir mis días, inquietudes, alegrías, sorpresas, molestias, todo lo bueno y todo lo malo, sin embargo por tu decisión propia dejaste de ser esa persona y yo la tuya, pero de eso se trata ¿no? Casarnos fue una decisión muy nuestra y no supimos valorarla durante todo este tiempo.</p>
+            
+            <p>Desconozco si es una crisis momentánea, o si es pasajero y en 2 semanas volvamos a ser la pareja increíble que fuimos hace mucho, o si esas dos semanas en realidad son 2 o 20 años, la verdad no quiero averiguarlo, porque emocionalmente me siento totalmente apagado y necesitaría mucho de tu apoyo para no dejar hundir una nave que ambos estamos hundiendo, te pedí conversarlo hace varias semanas y comprometernos a cuidarnos mutuamente pero entiendo que tus labores del día a día son tu prioridad y debes atender.</p>
+            
+            <p>De mi lado, espero retomar el cariño, admiración y respeto que estoy seguro se nos perdió en el camino pero que en algún punto se encuentra esperándonos.</p>
+            
+            <div class="firma">Kevin</div>
         </div>
 
         <div class="gracias-final">Gracias 3 millones... 💕</div>
     </div>
 
-    <!-- MÚSICA -->
     <audio id="musica" loop>
         <source src="audio/photograph.mp3" type="audio/mpeg">
     </audio>
     <button class="control-musica" id="btnMusica" onclick="toggleMusica()">🎵</button>
 
     <script>
-        // ⚠️ AQUÍ PONES LOS NOMBRES DE TUS FOTOS (en orden)
         const fotos = [
-            "foto1.jpg",
-            "foto2.jpg",
-            "foto3.jpg",
-            "foto4.jpg",
-            "foto5.jpg",
-			"foto6.jpg",
-            "foto7.jpg",
-            "foto8.jpg",
-            "foto9.jpg",
-            "foto10.jpg",
-			"foto11.jpg",
-            "foto12.jpg",
-            "foto13.jpg",
-            "foto14.jpg",
-            "foto15.jpg",
-			"foto16.jpg",
-            "foto17.jpg",
-            "foto18.jpg",
-            "foto19.jpg",
-            "foto20.jpg",
-			"foto21.jpg",
-			"foto22.jpg",
-            "foto23.jpg",
-            "foto24.jpg",
-            "foto25.jpg",
-            "foto26.jpg",
-			"foto27.jpg",
-            "foto28.jpg",
-            "foto29.jpg",
-            "foto30.jpg",
-			"foto31.jpg",
-			"foto32.jpg",
-			"foto33.jpg",
-            "foto34.jpg",
-            "foto35.jpg",
-            "foto36.jpg",
-            "foto37.jpg",
-			"foto38.jpg",
-            "foto39.jpg",
-            "foto40.jpg",
-            "foto41.jpg",
-			"foto42.jpg",
-            "foto43.jpg",
-            "foto44.jpg",
-            "foto45.jpg",
-			"foto46.jpg",
-            "foto47.jpg",
-            "foto48.jpg",
-            "foto49.jpg",
-            "foto50.jpg",
+            "foto1.jpeg", "foto2.jpeg", "foto3.jpeg", "foto4.jpeg", "foto5.jpeg",
+            "foto6.jpeg", "foto7.jpeg", "foto8.jpeg", "foto9.jpeg", "foto10.jpeg",
+            "foto11.jpeg", "foto12.jpeg", "foto13.jpeg", "foto14.jpeg", "foto15.jpeg",
+            "foto16.jpeg", "foto17.jpeg", "foto18.jpeg", "foto19.jpeg", "foto20.jpeg",
+            "foto21.jpeg", "foto22.jpeg", "foto23.jpeg", "foto24.jpeg", "foto25.jpeg",
+            "foto26.jpeg", "foto27.jpeg", "foto28.jpeg", "foto29.jpeg", "foto30.jpeg",
+            "foto31.jpeg", "foto32.jpeg", "foto33.jpeg", "foto34.jpeg", "foto35.jpeg",
+            "foto36.jpeg", "foto37.jpeg", "foto38.jpeg", "foto39.jpeg", "foto40.jpeg",
+            "foto41.jpeg", "foto42.jpeg", "foto43.jpeg", "foto44.jpeg", "foto45.jpeg",
+            "foto46.jpeg", "foto47.jpeg", "foto48.jpeg", "foto49.jpeg", "foto50.jpeg"
         ];
 
         function abrirCarta() {
@@ -324,14 +265,12 @@
 
         function cargarFotos() {
             const carrete = document.getElementById('carrete');
-            
-            // Duplicar las fotos para crear efecto infinito
             const fotosDuplicadas = [...fotos, ...fotos];
             
-            fotosDuplicadas.forEach((foto, index) => {
+            fotosDuplicadas.forEach((foto) => {
                 const polaroid = document.createElement('div');
                 polaroid.className = 'foto-polaroid';
-                polaroid.innerHTML = `<img src="fotos/${foto}" alt="Recuerdo ${index + 1}">`;
+                polaroid.innerHTML = `<img src="fotos/${foto}" alt="">`;
                 carrete.appendChild(polaroid);
             });
         }
